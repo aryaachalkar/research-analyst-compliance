@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simplifying Compliance For Research Analysts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Roboto:wght@400;500;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #4356d6;
+      --primary-dark: #3344b8;
+      --bg-hero: #fafbff;
+      --border-soft: #e2e7ff;
+      --text-main: #111827;
+      --text-nav: #282828;
+
+      /* Figma Typography Tokens — Desktop (default) */
+      --h1-size: 64px;
+      --h1-lh: 85px;
+      --h2-size: 48px;
+      --h2-lh: 70px;
+      --lg-title-size: 24px;
+      --lg-title-lh: 32px;
+      --title-size: 20px;
+      --title-lh: normal;
+      --body-size: 18px;
+      --body-lh: 32px;
+      --nav-h: 92px;
+    }
+
+    /* Tablet Typography */
+    @media (max-width: 960px) {
+      :root {
+        --h1-size: 54px;
+        --h1-lh: 75px;
+        --h2-size: 46px;
+        --h2-lh: 60px;
+        --body-size: 18px;
+        --body-lh: 32px;
+      }
+    }
+
+    /* Mobile Typography */
+    @media (max-width: 640px) {
+      :root {
+        --h1-size: 38px;
+        --h1-lh: 48px;
+        --h2-size: 34px;
+        --h2-lh: 40px;
+        --lg-title-size: 22px;
+        --lg-title-lh: 32px;
+        --body-size: 18px;
+        --body-lh: 32px;
+        --nav-h: 72px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Roboto", sans-serif;
+      font-size: var(--body-size);
+      line-height: var(--body-lh);
+      font-weight: 400;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    /* clip (not hidden) so position: sticky keeps working */
+    main {
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      background: var(--bg-hero);
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #000;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-nav);
+      font-size: var(--body-size);
+      line-height: normal;
+      font-weight: 500;
+      padding: 8px;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 8px;
+      font-size: var(--body-size);
+      line-height: normal;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid var(--primary);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+        transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(67, 86, 214, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(67, 86, 214, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Hamburger Button */
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      background: #ffffff;
+      color: #111827;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Dark overlay covering the whole screen behind the drawer (Figma: rgba(0,0,0,0.70)) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Drawer panel: Figma mobile frame is 327px wide (left 48px), height 680px */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 327px;
+      max-width: calc(100vw - 48px);
+      height: 680px;
+      max-height: 100vh;
+      max-height: 100dvh;
+      background: #fafbff;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.28s ease;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Header row: 10px top/bottom, 16px sides (Figma) */
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      min-height: 54px;
+      background: #fafbff;
+    }
+
+    .drawer-header .logo img {
+      height: 34px;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .drawer-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Body: 50px top padding, 16px sides, items stacked with 40px gap */
+    .drawer-body {
+      padding: 50px 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .drawer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      width: 172px;
+    }
+
+    .drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 10px;
+      min-width: 172px;
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 18px;
+      line-height: normal;
+      font-weight: 500;
+      color: var(--text-nav);
+      transition: color 0.18s ease;
+    }
+
+    .drawer-links a svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: #000;
+    }
+
+    .drawer-links a.active,
+    .drawer-links a:hover {
+      color: var(--primary);
+    }
+
+    .drawer-links a.active svg,
+    .drawer-links a:hover svg {
+      color: var(--primary);
+    }
+
+    /* Contact Us button under the list: 282px wide, 46px tall */
+    .drawer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 282px;
+      max-width: 100%;
+      height: 46px;
+      margin-top: 36px;
+      padding: 0 22px;
+      font-size: 18px;
+      font-weight: 500;
+      border-radius: 8px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 52%, rgba(229, 229, 255, 0.72) 0%, rgba(250, 251, 255, 0) 48%),
+        radial-gradient(circle at 10% 70%, rgba(245, 246, 250, 0.95) 0%, rgba(250, 251, 255, 0) 55%),
+        var(--bg-hero);
+      padding: 40px 0 76px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      align-items: center;
+      gap: 44px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .hero-title {
+      font-size: var(--h1-size);
+      line-height: var(--h1-lh);
+      font-weight: 700;
+      color: #000;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero-title .accent-wrap {
+      position: relative;
+      display: inline-block;
+      color: var(--primary);
+      padding-bottom: 10px;
+    }
+
+    .hero-title .accent-brush {
+      position: absolute;
+      left: -2%;
+      bottom: -4px;
+      width: 104%;
+      height: auto;
+      max-height: 22px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .hero-subtitle {
+      font-size: var(--body-size);
+      line-height: var(--body-lh);
+      font-weight: 400;
+      color: #1f2937;
+      margin-top: 8px;
+      max-width: 560px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: var(--body-size);
+      line-height: normal;
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .check-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 0;
+      min-width: 0;
+    }
+
+    .figma_img {
+      width: 100%;
+      max-width: 580px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* Features Section: Why Compliance Matters */
+    .features-section {
+      position: relative;
+      padding: 76px 0 96px;
+      background: #ffffff;
+    }
+
+    .features-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Desktop spiral: positioned against the section, as in the Figma frame */
+    .decor-arrow {
+      position: absolute;
+      left: 46%;
+      top: 120px;
+      width: 42px;
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Tablet/mobile spiral: anchored to the chart so it moves with it */
+    .decor-arrow-inline {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 6%;
+      width: 34px;
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-size: var(--h2-size);
+      line-height: var(--h2-lh);
+      font-weight: 600;
+      color: #000;
+    }
+
+    .section-title .accent {
+      color: var(--primary);
+    }
+
+    .section-desc {
+      font-size: var(--body-size);
+      line-height: var(--body-lh);
+      font-weight: 400;
+      color: #1f2937;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .features-illustration {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .features-illustration > img:first-child {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .decor-chevrons {
+      position: absolute;
+      left: -18px;
+      bottom: 12px;
+      width: 72px;
+      height: auto;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 22px 24px;
+      background: var(--bg-hero);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      transition: border-color 0.2s ease, background 0.2s ease,
+        box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 10px 26px rgba(67, 86, 214, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .feature-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      object-fit: contain;
+      margin-top: 2px;
+      mix-blend-mode: multiply;
+    }
+
+    .feature-card h3 {
+      font-size: var(--lg-title-size);
+      line-height: var(--lg-title-lh);
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #000;
+    }
+
+    .feature-card p {
+      font-size: var(--body-size);
+      line-height: var(--body-lh);
+      font-weight: 400;
+      color: #374151;
+    }
+
+    /* ===== Responsive: Tablet (<= 960px) ===== */
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      /* Figma tablet frame: drawer is 475px wide (left 293px in a 768px frame) */
+      .mobile-drawer {
+        width: 475px;
+      }
+
+      .hero {
+        padding: 36px 0 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-content {
+        text-align: center;
+        align-items: center;
+      }
+
+      .hero-title {
+        text-align: center;
+      }
+
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 620px;
+        text-align: center;
+      }
+
+      .checklist {
+        width: fit-content;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-actions .btn-primary {
+        min-width: 210px;
+      }
+
+      .features-section {
+        padding: 56px 0 76px;
+      }
+
+      .section-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 18px;
+        margin-bottom: 40px;
+      }
+
+      .section-desc {
+        max-width: 620px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .features-illustration {
+        min-height: 320px;
+      }
+
+      .feature-list {
+        max-width: 620px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      /* Swap the desktop spiral for the chart-anchored one */
+      .decor-arrow {
+        display: none;
+      }
+
+      .decor-arrow-inline {
+        display: block;
+      }
+    }
+
+    /* ===== Responsive: Mobile (<= 640px) ===== */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      /* Figma mobile frame: drawer is 327px wide (left 48px in a 375px frame) */
+      .mobile-drawer {
+        width: 327px;
+      }
+
+      .logo img {
+        height: 34px;
+      }
+
+      .hero {
+        padding: 28px 0 52px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+        line-height: 28px;
+      }
+
+      .checklist li {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .features-section {
+        padding: 48px 0 64px;
+      }
+
+      .section-header {
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .section-desc {
+        font-size: 16px;
+        line-height: 28px;
+      }
+
+      .features-illustration {
+        min-height: 240px;
+      }
+
+      .decor-arrow-inline {
+        width: 30px;
+        right: 4%;
+        top: -4px;
+      }
+
+      .decor-chevrons {
+        left: 0;
+        bottom: 6px;
+        width: 52px;
+      }
+
+      .feature-list {
+        gap: 16px;
+      }
+
+      .feature-card {
+        padding: 18px;
+        gap: 14px;
+      }
+
+      .feature-card h3 {
+        font-size: var(--lg-title-size);
+      }
+
+      .feature-card p {
+        font-size: 16px;
+        line-height: 26px;
+      }
+
+      .feature-logo {
+        width: 32px;
+        height: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <img src="./assets/logo-mark.png" alt="Logo" />
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Services</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#" class="btn btn-primary nav-cta-desktop">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+          </svg>
+          <span>Contact Us</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <div class="drawer-header">
+      <a href="#" class="logo">
+        <img src="./assets/logo-mark.png" alt="Logo" />
+      </a>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <ul class="drawer-links">
+        <li>
+          <a href="#" class="active">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z" />
+            </svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2zm0-8h-2V7h2z" />
+            </svg>
+            <span>About Us</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 11a4 4 0 100-8 4 4 0 000 8zm7 1a3 3 0 100-6 3 3 0 000 6zM9 13c-3 0-7 1.5-7 4.5V20h14v-2.5C16 14.5 12 13 9 13zm7 0c-.4 0-.8 0-1.2.1 1.2.9 2.2 2.1 2.2 3.4V20h6v-2.5c0-2.3-3.6-4.5-7-4.5z" />
+            </svg>
+            <span>Our Services</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 3h9l9 9-9 9-9-9zm5 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
+            </svg>
+            <span>Pricing</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4 3h16a1 1 0 011 1v11a1 1 0 01-1 1H9l-5 4v-4H4a1 1 0 01-1-1V4a1 1 0 011-1z" />
+            </svg>
+            <span>FAQ</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4 2h16a1 1 0 011 1v18a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1zm8 5a3 3 0 100 6 3 3 0 000-6zm-5 11h10v-1a5 5 0 00-10 0z" />
+            </svg>
+            <span>Contact</span>
+          </a>
+        </li>
+      </ul>
+
+      <a href="#" class="btn btn-primary drawer-cta">Contact Us</a>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Simplifying
+            <span class="accent-wrap">Compliance
+              <img class="accent-brush" src="./assets/Vector.png" alt="" />
+            </span>
+            For<br />
+            Research Analysts
+          </h1>
+
+          <p class="hero-subtitle">
+            Stay focused on your insights—we’ll handle the compliance. Our expert solutions ensure
+            your research practices meet every regulatory requirement with confidence and ease.
+          </p>
+
+          <ul class="checklist">
+            <li><span class="check-icon">✓</span> End-to-end compliance support</li>
+            <li><span class="check-icon">✓</span> Regulatory filings made simple</li>
+            <li><span class="check-icon">✓</span> Tailored solutions for independent analysts &amp; firms</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary">Get Started</a>
+            <a href="#" class="btn btn-outline">Book a Consultation</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            class="figma_img"
+            src="./assets/figma_img.png"
+            alt="Research analyst compliance illustration"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <img class="decor-arrow" src="./assets/icon-clarity.png" alt="" />
+
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">
+            Why <span class="accent">Compliance Matters</span><br />
+            For Research Analysts
+          </h2>
+          <p class="section-desc">
+            In today’s regulatory environment, even a small oversight can lead to penalties,
+            reputational risks, and loss of client trust. We help Research Analysts and firms
+            navigate complex compliance requirements so they can focus on delivering high-quality
+            research without worry.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="features-illustration">
+            <img src="./assets/compliance-chart.png" alt="Compliance analytics and research analyst illustration" />
+            <img class="decor-arrow-inline" src="./assets/icon-clarity.png" alt="" />
+            <img class="decor-chevrons" src="./assets/icon-filings.png" alt="" />
+          </div>
+
+          <div class="feature-list">
+            <div class="feature-card">
+              <img class="feature-logo" src="./assets/card-clarity.png" alt="" />
+              <div>
+                <h3>Regulatory Clarity</h3>
+                <p>We decode complex compliance rules into simple, actionable steps.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <img class="feature-logo" src="./assets/card-filings.png" alt="" />
+              <div>
+                <h3>Hassle-Free Filings</h3>
+                <p>From registration to ongoing reporting—we manage it end-to-end.</p>
+              </div>
+            </div>
+
+            <div class="feature-card">
+              <img class="feature-logo" src="./assets/card-risk.jpeg" alt="" />
+              <div>
+                <h3>Risk Protection</h3>
+                <p>Stay ahead of audits, inspections, and compliance gaps with proactive support.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const drawerClose = document.getElementById("drawerClose");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+
+    function setDrawerOpen(isOpen) {
+      mobileDrawer.classList.toggle("open", isOpen);
+      drawerBackdrop.classList.toggle("open", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    }
+
+    navToggle.addEventListener("click", () => setDrawerOpen(true));
+    drawerClose.addEventListener("click", () => setDrawerOpen(false));
+    drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    });
+  </script>
+</body>
+</html>
